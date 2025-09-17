@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: first-product-manager-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - first-product-manager
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:alpine
+    container_name: first-product-manager-nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - first-product-manager
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: first-product-manager-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: first_product_manager
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: laravel
+      MYSQL_ROOT_HOST: '%'
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - first-product-manager
+
+networks:
+  first-product-manager:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local

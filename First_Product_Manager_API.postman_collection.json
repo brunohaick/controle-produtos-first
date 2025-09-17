@@ -1,0 +1,635 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "First Product Manager API",
+		"description": "Coleção completa da API do First Product Manager - Sistema de gerenciamento de produtos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12345678"
+	},
+	"item": [
+		{
+			"name": "Autenticação",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@teste.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Realiza login e retorna token de acesso"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						},
+						"description": "Realiza logout (requer autenticação)"
+					},
+					"response": []
+				},
+				{
+					"name": "Me - Informações do Usuário",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						},
+						"description": "Retorna informações do usuário autenticado"
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/refresh",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"refresh"
+							]
+						},
+						"description": "Renova o token de acesso"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de autenticação"
+		},
+		{
+			"name": "Produtos",
+			"item": [
+				{
+					"name": "Listar Produtos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produtos?per_page=15&page=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos"
+							],
+							"query": [
+								{
+									"key": "per_page",
+									"value": "15",
+									"description": "Número de itens por página"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Página atual"
+								}
+							]
+						},
+						"description": "Lista todos os produtos com paginação"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Produto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Novo Produto\",\n    \"descricao\": \"Descrição do novo produto\",\n    \"preco\": 99.99,\n    \"quantidade_estoque\": 10\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/produtos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos"
+							]
+						},
+						"description": "Cria um novo produto"
+					},
+					"response": []
+				},
+				{
+					"name": "Visualizar Produto",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produtos/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos",
+								"1"
+							]
+						},
+						"description": "Visualiza um produto específico por ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Produto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"Produto Atualizado\",\n    \"descricao\": \"Descrição atualizada\",\n    \"preco\": 149.99,\n    \"quantidade_estoque\": 20\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/produtos/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos",
+								"1"
+							]
+						},
+						"description": "Atualiza um produto existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Excluir Produto",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produtos/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos",
+								"1"
+							]
+						},
+						"description": "Exclui um produto (soft delete)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints CRUD de produtos"
+		},
+		{
+			"name": "Busca e Filtros",
+			"item": [
+				{
+					"name": "Buscar Produtos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produtos/search?q=Samsung",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Samsung",
+									"description": "Termo de busca"
+								}
+							]
+						},
+						"description": "Busca produtos por nome ou descrição"
+					},
+					"response": []
+				},
+				{
+					"name": "Filtrar por Preço",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produtos/filter/price?min_price=100&max_price=1000",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos",
+								"filter",
+								"price"
+							],
+							"query": [
+								{
+									"key": "min_price",
+									"value": "100",
+									"description": "Preço mínimo"
+								},
+								{
+									"key": "max_price",
+									"value": "1000",
+									"description": "Preço máximo"
+								}
+							]
+						},
+						"description": "Filtra produtos por faixa de preço"
+					},
+					"response": []
+				},
+				{
+					"name": "Filtrar por Estoque",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/produtos/filter/stock?min_stock=5",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos",
+								"filter",
+								"stock"
+							],
+							"query": [
+								{
+									"key": "min_stock",
+									"value": "5",
+									"description": "Quantidade mínima em estoque"
+								}
+							]
+						},
+						"description": "Filtra produtos por quantidade mínima em estoque"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de busca e filtros"
+		},
+		{
+			"name": "Testes de Validação",
+			"item": [
+				{
+					"name": "Criar Produto - Dados Inválidos",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"\",\n    \"preco\": -10,\n    \"quantidade_estoque\": -5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/produtos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos"
+							]
+						},
+						"description": "Testa validação com dados inválidos"
+					},
+					"response": []
+				},
+				{
+					"name": "Login - Credenciais Inválidas",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"usuario@inexistente.com\",\n    \"password\": \"senha_errada\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Testa login com credenciais inválidas"
+					},
+					"response": []
+				},
+				{
+					"name": "Acesso sem Token",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/produtos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"produtos"
+							]
+						},
+						"description": "Testa acesso sem token de autenticação"
+					},
+					"response": []
+				}
+			],
+			"description": "Testes de validação e tratamento de erros"
+		},
+		{
+			"name": "Exemplos de Uso",
+			"item": [
+				{
+					"name": "Fluxo Completo - Login e CRUD",
+					"item": [
+						{
+							"name": "1. Login",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"admin@teste.com\",\n    \"password\": \"password\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/auth/login",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								},
+								"description": "Passo 1: Fazer login e copiar o token retornado"
+							},
+							"response": []
+						},
+						{
+							"name": "2. Listar Produtos",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/produtos",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"produtos"
+									]
+								},
+								"description": "Passo 2: Listar produtos existentes"
+							},
+							"response": []
+						},
+						{
+							"name": "3. Criar Produto",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nome\": \"Produto Teste Postman\",\n    \"descricao\": \"Produto criado via Postman\",\n    \"preco\": 199.99,\n    \"quantidade_estoque\": 15\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/produtos",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"produtos"
+									]
+								},
+								"description": "Passo 3: Criar um novo produto"
+							},
+							"response": []
+						},
+						{
+							"name": "4. Buscar Produto",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/produtos/search?q=Postman",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"produtos",
+										"search"
+									],
+									"query": [
+										{
+											"key": "q",
+											"value": "Postman"
+										}
+									]
+								},
+								"description": "Passo 4: Buscar o produto criado"
+							},
+							"response": []
+						}
+					],
+					"description": "Exemplo de fluxo completo de uso da API"
+				}
+			],
+			"description": "Exemplos práticos de uso da API"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string",
+			"description": "URL base da API"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string",
+			"description": "Token de autenticação (preenchido automaticamente após login)"
+		}
+	]
+}

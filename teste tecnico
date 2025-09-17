@@ -1,0 +1,57 @@
+Teste Técnico - Desenvolvedor PHP (Laravel)
+
+Objetivo
+Desenvolver uma aplicação web para o gerenciamento de "Produtos" utilizando Laravel e
+Docker, com foco em boas práticas, arquitetura limpa e qualidade de código.
+
+Requisitos Funcionais
+Entidade: Produto
+Cada produto deve conter os seguintes atributos:
+• Nome: string, obrigatório, único
+• Descrição: string, opcional
+• Preço: decimal, obrigatório, positivo
+• Quantidade em Estoque: inteiro, obrigatório, não negativo
+Funcionalidades Obrigatórias
+1. Ambiente com Docker:
+o Configure um ambiente Docker para executar sua aplicação Laravel e um
+banco de dados.
+2. Sistema de Autenticação:
+o Implemente login e senha protegendo o acesso ao CRUD web e à API.
+3. CRUD Completo via Interface Web:
+o Tela de listagem com paginação e busca.
+o Funcionalidades de criar, editar, visualizar e excluir produtos.
+o Validação dos dados no frontend e backend.
+4. API RESTful Protegida:
+o Endpoints para operações CRUD sobre produtos.
+o Protegida por autenticação.
+o Estrutura de resposta padronizada (ex: { data, message, errors }).
+5. Validações e Tratamento de Erros:
+o Garanta a integridade dos dados através de validações nos formulários
+web e nas requisições da API.
+
+Diferenciais (valorizados positivamente)
+
+6. Princípios SOLID:
+o Demonstre a aplicação dos princípios SOLID no design e implementação
+da sua aplicação
+7. Testes Automatizados:
+o Implemente testes unitários com PHPUnit para Models, Controllers,
+Services, e Requests.
+o Inclua testes de integração ou feature tests para as principais
+funcionalidades.
+
+Entrega
+• Submeta o código em um repositório Git (GitHub, GitLab ou Bitbucket).
+• Inclua um arquivo README.md com:
+o Descrição do projeto
+o Como executar a aplicação:
+▪ git clone
+▪ docker-compose up -d
+▪ php artisan migrate --seed
+o Como executar os testes:
+▪ php artisan test ou vendor/bin/phpunit
+o Prints ou GIFs demonstrando as principais telas/endpoints (opcional, mas
+recomendado).
+
+Extras (opcional)
+• Implementação de filtro por preço e estoque na listagem.
